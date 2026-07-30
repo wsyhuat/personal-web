@@ -1,12 +1,68 @@
-body {
-    background-color: #1a1a2e;
-    color:#ffffff;
-    font-family: sans-serif;
-    text-align: center;
-    padding: 100px;
+/* =====重置样式===== */
+* {
+    margin: 0;
+    padding: 0;
 }
 
-h1{
-    font-size: 48px;
-    margin-bottom: 20px;
+/* =====全局样式===== */
+body {
+    /* 字体为微软雅黑*/
+    font-family: 'Microsoft YaHei', sans-serif; 
+
+    /* 深蓝色背景 */
+    background-color: #1a1a2e;
+    
+    /* 白色文字 */
+    color: #1f1f1f;
+
+    /* 行高 */
+    line-height: 1.6;
+
+}
+
+a {
+    /* 链接颜色 */
+    color:#00d4ff;
+
+    /* 去掉下划线 */
+    text-decoration : none;
+
+}
+
+a :hover{
+    /* 鼠标悬停时操作 */
+    color: #00ffff;
+}
+
+/* =====头部样式===== */
+header{
+    /* 上下20px间距 */
+    padding: 20px 0;
+
+    /* 文字居中 */
+    text-align: center;
+
+    /* 半透明黑色背景 */
+    background-color: rgba(0, 0, 0, 0.3);
+}
+
+header h1 {
+    /* 标题大小 */
+    font-size: 36px;
+
+    /* 下边距 */
+    margin-bottom: 10px;
+}
+
+/* =====导航栏样式===== */
+nav {
+    margin-top: 10px;
+}
+
+nav a{
+    /* 左右间距 */
+    margin: 0 15px;
+
+    /* 字体大小 */
+    font-size: 18px;
 }
