@@ -1,3 +1,60 @@
+/* ===== 页面加载动画 ===== */
+/* 整个页面的遮罩层，用于加载动画 */
+.page-loader{
+    /* 固定定位 不随滚动移动 */
+    position: fixed;
+    
+    /* 距离顶部为0 */
+    top: 0;
+
+    /* 距离左部为0 */
+    left: 0;
+
+    /* 宽度100% */
+    width: 100%;
+
+    /* 高度100% */
+    height: 100%;
+
+    background-color: #1a1a2e;
+    /* 弹性布局 */
+    display: flex;
+    /* 垂直居中 */
+    align-items: center;
+    /* 水平居中 */
+    justify-content: center;
+    /* 在最上层 */
+    z-index: 9999;
+    /* 0.5s淡出效果 */
+    transition: opacity 0.5s ease;
+}
+
+/* 加载动画的圆圈 */
+.loader{
+    /* 宽度50像素 */
+    width: 50px;
+    height: 50px;
+    /* 边框:半透明蓝色 */
+    border: 4px solid rgba(0, 212, 255, 0.3);
+    border-top-color: #00d4ff;
+    border-radius: 50%;
+    /* 旋转动画 1s一圈 无限循环 */
+    animation: spin 1s linear infinite; 
+}
+
+@keyframes spin {
+    from {
+        /* 从0度开始 */
+        transform: rotate(0deg);
+    }
+    to{
+        /* 360度一圈 */
+        transform: rotate(360deg);
+    }
+}
+
+
+
 /* =====重置样式===== */
 * {
     margin: 0;
@@ -107,8 +164,24 @@ nav a{
     font-size: 16px;
 
     color:#ffffff;
+
+    /* 相对定位，为伪元素做准备 */
+    position: relative;
+
+    /* 底部留空间给下划线 */
+    padding-bottom: 5px;
 }
 
+nav a::after {
+    /* 伪元素必须有内容 */
+    content: ''; 
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background-color: #00d4ff;
+} 
 nav a:hover{
     color:#00d4ff;
 }
@@ -259,11 +332,46 @@ section h2::after{
 
 .skill-progress{
     height: 100%;
-    background-color: #00d4ff;
+    background-color: linear-gradient(90deg,#00d4ff,#00ffff);
     width: 0;
-    transition: with 1s ease;
+    /* 1.5s展开动画 */
+    transition: width 1.5s ease;
+    /* 相对定位 */
+    position: relative;
 }
 
+/* 进度条上的光效 */
+.skill-progress::after{
+    content:'';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* 渐变背景 */
+    background: linear-gradient(
+        90deg,
+        /* 开始透明 */
+        transparent,
+        rgba(255,255,255,0.3),
+        /* 开始透明 */
+        transparent
+    );
+    /* 2s无限循环的闪光动画 */
+    animation: shimmer 2s infinite;
+}
+
+/* 闪光动画 */
+@keyframes shimmer {
+    /* 从左边开始 */
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        /* 移动到右边 */
+        transform: translateX(100%);
+    }
+}
 /* ===== 作品区域 ===== */
 .works-grid{
     display: grid;
@@ -275,12 +383,22 @@ section h2::after{
     background-color: rgba(0, 212, 255, 0.05);
     border:1px solid rgba(0, 212, 255, 0.2);
     border-radius: 10px;
+    /* 隐藏溢出内容 */
     overflow: hidden;
     transition: transform 0.3s ease;
+    /* 鼠标变成手指 */
+    cursor: pointer;
 }
 
+/* 鼠标悬停时的效果 */
 .work-card:hover{
     transform:translateY(-10px);
+    box-shadow: 0 10px 30px rgba(0, 212, 255, 0.2);
+    border-color: #00d4ff;
+}
+
+.work-image{
+    overflow: hidden;
 }
 
 .work-image .image-placeholder{
@@ -289,6 +407,7 @@ section h2::after{
     border-radius: 0;
     border: none;
     border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+    transition: transform 0.3s ease;
 }
 
 .work-info{
@@ -316,6 +435,12 @@ section h2::after{
     background-color: rgba(0, 212, 255, 0.2);
     border-radius: 3px;
     font-size: 12px;
+}
+
+.work-card:hover .work-image img,
+.work-card:hover .work-image .image-placeholder{
+    /* 放大1.1倍 */
+    transform: scale(1.1); 
 }
 
 /* ===== 联系区域 ===== */
@@ -403,3 +528,39 @@ footer{
     }
 }
 
+/* ===== 滚动触发动画 ===== */
+
+/* 所有section的初始状态:隐藏 */
+section {
+    /* 透明 */
+    opacity: 0;
+    /* 向下偏移50像素 */
+    transform: translateY(50px);
+    /* 0.8秒过渡动画 */
+    transition: all 0.8s ease;
+}
+
+/* 当section进入视口的状态 */
+section.visible{
+    /* 显示 */
+    opacity: 1;
+    /* 恢复原位 */
+    transform: translateY(0);
+}
+
+/* 给不同section添加不同的延迟效果 */
+#about{
+    transition-delay: 0.1s;
+}
+
+#skills{
+    transition-delay: 0.2s;
+}
+
+#works {
+    transition-delay: 0.3s;
+}
+
+#contact {
+    transition-delay: 0.4s;
+}
